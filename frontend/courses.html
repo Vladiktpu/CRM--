@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Курсы — Юмакс CRM</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="logo">📚 Юмакс CRM</div>
+      <ul class="nav-menu">
+        <li><a href="/applications"><span class="icon">📋</span> Заявки</a></li>
+        <li><a href="/courses" class="active"><span class="icon">📖</span> Курсы</a></li>
+        <li class="admin-only hidden"><a href="/users"><span class="icon">👥</span> Пользователи</a></li>
+      </ul>
+      <div class="user-panel">
+        <div class="name user-name">—</div>
+        <div class="role user-role">—</div>
+        <button class="btn-logout">Выйти</button>
+      </div>
+    </aside>
+    <main class="main-content">
+      <div class="page-header">
+        <h1>Каталог курсов</h1>
+        <button id="btn-create-course" class="btn btn-primary hidden" onclick="openCourseModal()">+ Новый курс</button>
+      </div>
+      <div class="table-wrap">
+        <table id="courses-table">
+          <thead><tr><th>Название</th><th>Предмет</th><th>Экзамен</th><th>Класс</th><th>Формат</th><th>Цена</th><th>Дата старта</th><th>Мест</th><th class="admin-only hidden">Действия</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <div id="modal-overlay-course" class="modal-overlay" onclick="if(event.target===this)closeCourseModal()">
+    <div class="modal">
+      <div class="modal-header"><h2 id="cmodal-title">Новый курс</h2><button class="modal-close" onclick="closeCourseModal()">×</button></div>
+      <div class="modal-body">
+        <div class="form-row"><div class="form-group"><label>Название *</label><input id="modal-cname" required></div><div class="form-group"><label>Предмет *</label><input id="modal-csubject" required></div></div>
+        <div class="form-row"><div class="form-group"><label>Экзамен *</label><select id="modal-ctype"><option>ОГЭ</option><option>ЕГЭ</option></select></div><div class="form-group"><label>Класс *</label><input id="modal-cgrade" type="number" min="9" max="11" required></div></div>
+        <div class="form-row"><div class="form-group"><label>Формат *</label><select id="modal-cformat"><option>Онлайн</option><option>Очно</option><option>Смешанный</option></select></div><div class="form-group"><label>Цена *</label><input id="modal-cprice" type="number" min="0" required></div></div>
+        <div class="form-row"><div class="form-group"><label>Дата старта *</label><input id="modal-cstart" type="date" required></div><div class="form-group"><label>Свободно мест *</label><input id="modal-cseats" type="number" min="0" required></div></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" onclick="closeCourseModal()">Отмена</button><button class="btn btn-primary" onclick="saveCourse()">Сохранить</button></div>
+    </div>
+  </div>
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/courses.js"></script>
+</body>
+</html>

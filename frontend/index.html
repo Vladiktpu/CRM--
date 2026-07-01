@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Авторизация — Юмакс CRM</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="logo">📚 Юмакс CRM</div>
+    <div class="subtitle">Вход в систему управления заявками</div>
+    <div id="login-error" class="login-error"></div>
+    <form id="login-form" onsubmit="return doLogin(event)">
+      <div class="form-group">
+        <label>Логин</label>
+        <input type="text" id="login" required placeholder="Введите логин">
+      </div>
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" id="password" required placeholder="Введите пароль">
+      </div>
+      <button type="submit" class="btn btn-primary">Войти</button>
+    </form>
+  </div>
+  <script src="/static/js/api.js"></script>
+  <script>
+    async function doLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('login-error');
+      errEl.style.display = 'none';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ login: document.getElementById('login').value.trim(), password: document.getElementById('password').value })
+        });
+        if (!res.ok) { const err = await res.json(); throw new Error(err.detail || 'Ошибка входа'); }
+        const data = await res.json();
+        api.setToken(data.access_token);
+        window.location.href = '/applications';
+      } catch (e) { errEl.textContent = e.message; errEl.style.display = 'block'; }
+      return false;
+    }
+  </script>
+</body>
+</html>
